@@ -49,7 +49,6 @@ private:
     const int DEFAULT_PRODUCTION_SSL_PORT = 11207;
     const int DEFAULT_PRODUCTION_PORT = 11210;
     std::string log_file;
-    std::string diag_log_file;
     int log_level = 5;
     std::ofstream outFile;
     std::streambuf* coutBuffer = nullptr;

@@ -1,4 +1,5 @@
 #include <string.h>
+#include <cerrno>
 #include <fstream>
 #include <cstdio>
 
@@ -23,6 +24,30 @@ lcb_AUTHENTICATOR * lcbauth_new(void);
 lcb_STATUS lcbauth_set_jwt(lcb_AUTHENTICATOR *, const char *, size_t);
 void lcbauth_unref(lcb_AUTHENTICATOR *);
 }
+
+#ifdef _WIN32
+// lcb_create() fails with LCB_ERR_INVALID_ARGUMENT if it cannot open console_log_file.
+// Returns the path as lcb has to be given it: lcb opens it in the system code page.
+static std::string prepareLcbLogFile(const std::filesystem::path & file) {
+    std::string reason;
+    std::error_code ec;
+    std::filesystem::create_directories(file.parent_path(), ec);
+    errno = 0;
+    if (std::ofstream(file, std::ios::app).is_open()) {
+        try {
+            return file.string();
+        } catch (const std::system_error &) {
+            reason = "its path has characters outside the system code page";
+        }
+    } else if (ec) {
+        reason = ec.message();
+    } else {
+        reason = errno ? std::generic_category().message(errno) : "it cannot be opened";
+    }
+    throw SqlException("CollectLogs is on but the log file cannot be created: " + file.u8string() + " (" + reason
+        + "). Create its folder or turn CollectLogs off.", "HY000");
+}
+#endif
 
 std::string GenerateSessionId() {
     std::mt19937 generator(std::random_device{}());
@@ -143,16 +168,15 @@ void Connection::connect(const std::string & connection_string) {
         }
         if(collect_logs){
             // lcb logs (fresh per connection: lcb truncates this file on lcb_create)
-            log_file = getLcbLogPath();
-            // Percent-encode the path for the LCB URL connection string.
-            // Without this, spaces in "Power BI Desktop\Custom Connectors" break LCB's URL parser.
-            if (!log_file.empty()) {
-                std::string encoded;
-                Poco::URI::encode(log_file, " #&", encoded);
-                log_file = encoded;
+            log_file.clear();
+            const std::filesystem::path lcb_log_file = getLcbLogPath();
+            if (!lcb_log_file.empty()) {
+                // Percent-encode the path for the LCB URL connection string.
+                // Without this, spaces in "Power BI Desktop\Custom Connectors" break LCB's URL parser.
+                Poco::URI::encode(prepareLcbLogFile(lcb_log_file), " #&", log_file);
             }
             // std::cout throughout the connection lifetime is captured
-            diag_log_file = getDriverDiagLogPath();
+            const std::filesystem::path diag_log_file = getDriverDiagLogPath();
             if(!diag_log_file.empty() && !outFile.is_open()){
                 outFile.open(diag_log_file, std::ios::out);
                 if(outFile.is_open()){

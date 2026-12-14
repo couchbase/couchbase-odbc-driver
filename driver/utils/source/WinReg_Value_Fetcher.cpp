@@ -27,28 +27,26 @@ std::wstring fetchDriverKeyDataFromCouchbaseODBCDriverWinReg(){
     return 0;
 }
 
-std::string getLcbLogPath(){
+std::filesystem::path getLcbLogPath(){
     PWSTR path = NULL;
     // FOLDERID_Documents corresponds to the user's "My Documents" folder
     if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_Documents, 0, NULL, &path))) {
         std::wstring ws(path);
         CoTaskMemFree(path); // Must free the memory allocated by SHGetKnownFolderPath
-        std::string documentsPath(ws.begin(), ws.end());
         // Construct the full path: Documents\Power BI Desktop\Custom Connectors\couchbase-odbc.log
-        return documentsPath + "\\Power BI Desktop\\Custom Connectors\\couchbase-odbc.log";
+        return std::filesystem::path(ws) / L"Power BI Desktop" / L"Custom Connectors" / L"couchbase-odbc.log";
     }
-    return "";
+    return {};
 }
 // Driver diagnostics log: appended to preserve all entries.
 // Separate from couchbase-odbc.log to avoid truncation affecting our records.
-std::string getDriverDiagLogPath(){
+std::filesystem::path getDriverDiagLogPath(){
     PWSTR path = NULL;
     if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_Documents, 0, NULL, &path))) {
         std::wstring ws(path);
         CoTaskMemFree(path);
-        std::string documentsPath(ws.begin(), ws.end());
-        return documentsPath + "\\Power BI Desktop\\Custom Connectors\\couchbase-odbc-diag.log";
+        return std::filesystem::path(ws) / L"Power BI Desktop" / L"Custom Connectors" / L"couchbase-odbc-diag.log";
     }
-    return "";
+    return {};
 }
 #endif
