@@ -9,6 +9,7 @@ Prerequisites:
 - `cmake`
 - `icu4c`
 - `openssl@3`
+- `pcre2` and `utf8proc` (the macOS build links Poco against the system copies, `POCO_UNBUNDLED`)
 - `unixodbc`
 
 Commands:

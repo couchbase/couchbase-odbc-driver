@@ -24,7 +24,8 @@ OpenSSL is resolved per-platform (see `contrib/CMakeLists.txt`): **Windows** pul
 when editing dependency wiring.
 
 ### macOS
-Prereqs (Homebrew): `cmake`, `icu4c`, `openssl@3`, `unixodbc`.
+Prereqs (Homebrew): `cmake`, `icu4c`, `openssl@3`, `pcre2`, `utf8proc`, `unixodbc` (Poco is built
+with `POCO_UNBUNDLED` on macOS, so it links the system pcre2, utf8proc and zlib).
 ```
 cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo \
   -DICU_ROOT=$(brew --prefix)/opt/icu4c \

@@ -39,10 +39,6 @@ if (CH_ODBC_PREFER_BUNDLED_POCO OR NOT Poco_FOUND)
         message (WARNING "Poco: unable to find system Poco, falling back to using the bundled variant of the library")
     endif ()
 
-    if (CH_ODBC_THIRD_PARTY_LINK_STATIC)
-        set (POCO_STATIC ON CACHE INTERNAL "")
-    endif ()
-
     if (CH_ODBC_RUNTIME_LINK_STATIC)
         set (POCO_MT ON CACHE INTERNAL "")
     endif ()
@@ -67,6 +63,8 @@ if (CH_ODBC_PREFER_BUNDLED_POCO OR NOT Poco_FOUND)
     set (ENABLE_CRYPTO OFF CACHE BOOL "" FORCE)
     set (ENABLE_DATA OFF CACHE BOOL "" FORCE)
     set (ENABLE_NETSSL OFF CACHE BOOL "" FORCE)
+    # Poco 1.15 adds a Quill-based logger, on by default; the driver does not use it
+    set (ENABLE_FASTLOGGER OFF CACHE BOOL "" FORCE)
 
     if (APPLE)
         # Use system zlib/pcre2/expat on macOS to avoid patching bundled Poco sources.
