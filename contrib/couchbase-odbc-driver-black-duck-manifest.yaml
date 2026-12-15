@@ -14,12 +14,82 @@
 # it should include all packages that Poco embeds within itself. We will
 # have to manually extract those packages/versions.
 #
-# We also need to keep this file up-to-date. Whenever the Poco submodule is
-# updated, we must check the version of Poco and all transitive dependencies
-# and update this file by hand.
+# We also need to keep this file up-to-date. Whenever the Poco or
+# libcouchbase-odbc submodule is updated, we must check the version of each
+# package listed here and of all transitive dependencies, and update this file
+# by hand. Every version listed must exist in the Black Duck Knowledgebase, or
+# the scan fails.
 
 components:
 
+    # contrib/poco is not a release: it is commit 701c8da (2023-10-18) on the
+    # road to 1.13.0, and its VERSION file says 1.13.0. Its UTF32Encoding.cpp
+    # is identical to 1.12.4 and 1.12.5, which predate the CVE-2023-52389
+    # fix (1.12.5p2). The Knowledgebase marks only 1.12.4 as affected, so
+    # declare 1.12.4; 1.12.5 or 1.13.0 would hide that CVE.
     poco:
         bd-id: 20f2def5-7976-452c-adcc-10f70751a804
-        versions: [ 1.9.4 ]
+        versions: [ 1.12.4 ]
+
+    # Bundled in Poco Foundation and compiled in on Windows (the macOS build
+    # sets POCO_UNBUNDLED and uses the system copies instead).
+    # contrib/poco/Foundation/src/pcre2.h: PCRE2_MAJOR/MINOR 10.42
+    pcre2:
+        bd-id: 565c5c35-a350-4c78-bd4c-6a9d66778e9b
+        versions: [ "10.42" ]
+
+    # contrib/poco/Foundation/src/zlib.h: ZLIB_VERSION 1.3
+    zlib:
+        bd-id: b9185555-6e31-401e-b373-bfec7955a8ab
+        versions: [ "1.3" ]
+
+    # contrib/poco/Foundation/src/{bignum,fast-dtoa,strtod}.cc etc.;
+    # Poco upgraded it to 3.2.0 (GH #3624)
+    double-conversion:
+        bd-id: 7f59c14e-52c9-440b-bee8-2427850c3e90
+        versions: [ v3.2.0 ]
+
+    # contrib/poco/Net/src/wepoll.c, compiled into Net on Windows only;
+    # identical to upstream 1.5.8 (the copy Poco 1.15.4 ships).
+    piscisaureus/wepoll:
+        bd-id: 2ca1cd0e-49a9-46f4-9813-40f576c61dea
+        versions: [ v1.5.8 ]
+
+    # Fetched from cbdeps at build time; keep in step with OPENSSL_VERSION
+    # in contrib/CMakeLists.txt.
+    openssl:
+        bd-id: cd7c0bf1-7757-4ce9-bcc0-46332273dc27
+        versions: [ 3.3.0 ]
+
+    # The rest are vendored in the libcouchbase-odbc submodule, under
+    # contrib/libcouchbase-odbc/contrib/, and compiled into the driver.
+    # Not listed: cbsasl (Couchbase code), cliopts and gtest (tools and tests
+    # only, disabled here), HdrHistogram_c (contrib/CMakeLists.txt forces
+    # LCB_USE_HDR_HISTOGRAM off) and win32-defs (headers only).
+
+    # contrib/snappy
+    google-snappy:
+        bd-id: fd5e5c60-2c67-4d20-8be9-b7648156cef3
+        versions: [ 1.1.8 ]
+
+    # contrib/http_parser: upstream commit 36808f4 with local changes
+    nodejs/http-parser:
+        bd-id: 8f493c86-8333-48ec-9e74-2438790b7ad0
+        versions: [ 20120227-snapshot-36808f4f ]
+
+    # contrib/lcb-jsoncpp: the JsonCpp 0.10.5 amalgamation
+    jsoncpp:
+        bd-id: 64ea8a91-0dad-40fd-9eb7-c48816434ee6
+        versions: [ 0.10.5 ]
+
+    # contrib/jsonsl: identical to upstream commit 95db4ed (2015-07-15).
+    # The Knowledgebase has no version that old; this is the oldest it has.
+    jsonsl:
+        bd-id: 945f9005-9509-40f6-b912-c0b69a8f2ef1
+        versions: [ 20170706-snapshot-b204cc05 ]
+
+    # contrib/cJSON: a 2011-era cJSON with local fixes. The Knowledgebase has
+    # no version that old; this is the oldest it has.
+    cjson:
+        bd-id: 30e3b582-302d-4c6e-9f3b-9263035bbd09
+        versions: [ "20150213" ]

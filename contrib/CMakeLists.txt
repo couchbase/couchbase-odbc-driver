@@ -11,6 +11,9 @@ endif ()
 unset (_current_dir_name)
 
 set(LCB_NO_TESTS ON CACHE BOOL "" FORCE)
+# HdrHistogram_c is not declared to Black Duck, so keep it out of the build
+# whatever the cmake command line says.
+set(LCB_USE_HDR_HISTOGRAM OFF CACHE BOOL "" FORCE)
 set(LCB_NO_TOOLS ON CACHE BOOL "" FORCE)
 set(LCB_BUILD_DTRACE OFF CACHE BOOL "" FORCE)
 set(LCB_UNINSTALL_TARGET OFF CACHE BOOL "" FORCE)
