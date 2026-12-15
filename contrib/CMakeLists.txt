@@ -1,5 +1,5 @@
 # cbdeps package version of OpenSSL to use when building libcouchbase
-SET (OPENSSL_VERSION 3.3.0-1)
+SET (OPENSSL_VERSION 3.5.10-2)
 
 
 get_filename_component (_current_dir_name "${CMAKE_CURRENT_LIST_DIR}" NAME)

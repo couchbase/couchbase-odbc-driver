@@ -59,7 +59,7 @@ components:
     # in contrib/CMakeLists.txt.
     openssl:
         bd-id: cd7c0bf1-7757-4ce9-bcc0-46332273dc27
-        versions: [ 3.3.0 ]
+        versions: [ 3.5.10 ]
 
     # The rest are vendored in the libcouchbase-odbc submodule, under
     # contrib/libcouchbase-odbc/contrib/, and compiled into the driver.
