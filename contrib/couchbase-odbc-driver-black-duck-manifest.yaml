@@ -22,35 +22,36 @@
 
 components:
 
-    # contrib/poco is not a release: it is commit 701c8da (2023-10-18) on the
-    # road to 1.13.0, and its VERSION file says 1.13.0. Its UTF32Encoding.cpp
-    # is identical to 1.12.4 and 1.12.5, which predate the CVE-2023-52389
-    # fix (1.12.5p2). The Knowledgebase marks only 1.12.4 as affected, so
-    # declare 1.12.4; 1.12.5 or 1.13.0 would hide that CVE.
+    # contrib/poco: poco-1.15.4-release.
     poco:
         bd-id: 20f2def5-7976-452c-adcc-10f70751a804
-        versions: [ 1.12.4 ]
+        versions: [ 1.15.4 ]
 
-    # Bundled in Poco Foundation and compiled in on Windows (the macOS build
-    # sets POCO_UNBUNDLED and uses the system copies instead).
-    # contrib/poco/Foundation/src/pcre2.h: PCRE2_MAJOR/MINOR 10.42
+    # Bundled in Poco (contrib/poco/dependencies/, versions from its
+    # README.md) and compiled into Foundation and Net on Windows. The macOS
+    # build sets POCO_UNBUNDLED and links the system pcre2, zlib and
+    # utf8proc instead.
+    # Not listed: expat, sqlite3, png, hpdf, pdjson and 7zip (only for Poco
+    # modules this build disables), quill and cpptrace (ENABLE_FASTLOGGER and
+    # ENABLE_TRACE are off), and tessil/ordered-map (header-only, and no
+    # source in Foundation, Net or the driver includes it).
     pcre2:
         bd-id: 565c5c35-a350-4c78-bd4c-6a9d66778e9b
-        versions: [ "10.42" ]
+        versions: [ "10.48" ]
 
-    # contrib/poco/Foundation/src/zlib.h: ZLIB_VERSION 1.3
     zlib:
         bd-id: b9185555-6e31-401e-b373-bfec7955a8ab
-        versions: [ "1.3" ]
+        versions: [ "1.3.2" ]
 
-    # contrib/poco/Foundation/src/{bignum,fast-dtoa,strtod}.cc etc.;
-    # Poco upgraded it to 3.2.0 (GH #3624)
+    utf8proc:
+        bd-id: 9f0dba29-fe2d-4db5-bf40-9fedd8c99a98
+        versions: [ 2.11.3 ]
+
     double-conversion:
         bd-id: 7f59c14e-52c9-440b-bee8-2427850c3e90
-        versions: [ v3.2.0 ]
+        versions: [ v3.4.0 ]
 
-    # contrib/poco/Net/src/wepoll.c, compiled into Net on Windows only;
-    # identical to upstream 1.5.8 (the copy Poco 1.15.4 ships).
+    # contrib/poco/dependencies/wepoll, compiled into Net on Windows only
     piscisaureus/wepoll:
         bd-id: 2ca1cd0e-49a9-46f4-9813-40f576c61dea
         versions: [ v1.5.8 ]
