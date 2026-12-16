@@ -323,11 +323,15 @@ if (CH_ODBC_ENABLE_INSTALL)
     set (CPACK_WIX_ROOT_FEATURE_TITLE "Couchbase ODBC Driver")
     set (CPACK_WIX_ROOT_FEATURE_DESCRIPTION "${CPACK_PACKAGE_DESCRIPTION_SUMMARY}")
     set (CPACK_WIX_PATCH_FILE "${PROJECT_SOURCE_DIR}/packaging/RegConfig.patch.wxs")
+    # The UpgradeCode identifies the product line and must never change, so
+    # that the MajorUpgrade in CPack's WiX template finds and removes any
+    # installed 1.x/2.x driver. The ProductCode is deliberately left unset:
+    # CPack then generates a fresh one per build. A ProductCode shared across
+    # versions makes msiexec refuse the upgrade with 1638 ("Another version of
+    # this product is already installed").
     if ("${ARCH_BITS}" STREQUAL "32")
-        set (CPACK_WIX_PRODUCT_GUID "14819BE8-ADDD-41FB-AF0B-9EBEEFC0E444")
         set (CPACK_WIX_UPGRADE_GUID "4BE0FED2-BDF4-40D5-AD2B-D3BF1C2BE079")
     elseif ("${ARCH_BITS}" STREQUAL "64")
-        set (CPACK_WIX_PRODUCT_GUID "837CD50F-6091-435E-83E7-81C3C7F43B64")
         set (CPACK_WIX_UPGRADE_GUID "C7F2F2C0-7438-4729-AD76-A6A7C2F85426")
     endif ()
 
