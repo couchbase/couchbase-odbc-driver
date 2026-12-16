@@ -22,10 +22,14 @@
 
 components:
 
-    # contrib/poco: poco-1.15.4-release.
+    # contrib/poco: poco-1.15.4-release. src-path removes it before the scan:
+    # everything in it that the driver ships is listed here by hand, and the
+    # package.json of its CI helper (.github/actions/retry-action) otherwise
+    # makes Black Duck report that helper's npm packages as driver dependencies.
     poco:
         bd-id: 20f2def5-7976-452c-adcc-10f70751a804
         versions: [ 1.15.4 ]
+        src-path: poco
 
     # Bundled in Poco (contrib/poco/dependencies/, versions from its
     # README.md) and compiled into Foundation and Net on Windows. The macOS
